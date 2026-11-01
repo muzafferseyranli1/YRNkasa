@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { createPortal } from 'react-dom';
 import { Printer, X } from 'lucide-react';
 import { formatCurrency, formatNumber, num, buildSummary, BANKA_ADLARI } from '../utils/calculations';
-import { getPrintMargins, setPrintMargins, VARSAYILAN_BOSLUK } from '../utils/printMargins';
+import FisBoslukAyari from './FisBoslukAyari';
 
 /**
  * ÖZET ADİSYON (80mm). Sıra:
@@ -45,7 +45,6 @@ const Head = ({ children, mt = 5 }) => <div style={{ ...headStyle, marginTop: mt
 const Rule = ({ heavy }) => <div style={{ borderTop: `${heavy ? 1.5 : 1}px solid ${INK}`, margin: '3px 0' }} />;
 
 export default function SummaryReceipt({ open, onClose, date, data, metrics }) {
-  const [bosluk, setBosluk] = useState(getPrintMargins);
   if (!open || !data || !metrics || typeof document === 'undefined') return null;
 
   const markalar = data.kanalCiro?.markalar || [];
@@ -107,8 +106,6 @@ export default function SummaryReceipt({ open, onClose, date, data, metrics }) {
   const kasaFarki = metrics.kasaFarki || 0;
   const nakitGider = metrics.nakitHarcamalar ?? metrics.toplamHarcamalar;
 
-  const boslukDegis = (alan, deger) => setBosluk(setPrintMargins({ ...bosluk, [alan]: deger }));
-
   const handlePrint = () => {
     document.body.classList.add('printing-summary');
     const cleanup = () => {
@@ -133,31 +130,7 @@ export default function SummaryReceipt({ open, onClose, date, data, metrics }) {
         </div>
       </div>
 
-      <div className="sum-toolbar" style={{ width: '90mm', margin: '0 auto 10px', display: 'flex', alignItems: 'center', gap: 10, color: '#fff', fontSize: 12, flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 700 }}>Yazıcı boşluğu (mm):</span>
-        {[['sol', 'Sol'], ['sag', 'Sağ']].map(([alan, ad]) => (
-          <label key={alan} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            {ad}
-            <input
-              type="number"
-              min="0"
-              max="15"
-              step="0.5"
-              value={bosluk[alan]}
-              onChange={(e) => boslukDegis(alan, e.target.value)}
-              style={{ width: 54, borderRadius: 6, border: 0, padding: '3px 5px', fontSize: 12, color: '#0f172a' }}
-            />
-          </label>
-        ))}
-        <button
-          type="button"
-          onClick={() => setBosluk(setPrintMargins(VARSAYILAN_BOSLUK))}
-          style={{ background: 'transparent', color: '#cbd5e1', border: '1px solid #64748b', borderRadius: 6, padding: '2px 8px', fontSize: 11, cursor: 'pointer' }}
-        >
-          Sıfırla
-        </button>
-        <span style={{ color: '#cbd5e1', fontSize: 11 }}>Sağdan kesiliyorsa Sağ'ı artır. Tam adisyonda da geçerli.</span>
-      </div>
+      <FisBoslukAyari />
 
       <div
         className="sum-sheet"

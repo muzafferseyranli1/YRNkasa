@@ -8,6 +8,7 @@ export default function Header({
   onPrint,
   onOpenA4,
   onOpenA5,
+  onOpenA5Adisyon,
   onOpenSummary,
   onOpenHistory,
   isSaving,
@@ -129,6 +130,15 @@ export default function Header({
             >
               <Printer className="w-4 h-4 text-violet-800" />
               <span>A5 Rapor</span>
+            </button>
+
+            <button
+              onClick={onOpenA5Adisyon}
+              className="flex items-center space-x-1.5 px-3.5 py-2 text-sm font-medium bg-pink-100 hover:bg-pink-200 text-pink-900 rounded-xl transition-colors shadow-xs"
+              title="A5 raporunun bilgileri, hücre çizgili 80mm adisyon"
+            >
+              <Printer className="w-4 h-4 text-pink-800" />
+              <span>A5 Adisyon</span>
             </button>
 
             <button

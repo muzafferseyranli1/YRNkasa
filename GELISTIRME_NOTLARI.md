@@ -81,6 +81,10 @@ npm run dev:all   # arayüz :5173, API :3000   (ya da: npm run build && npm star
 - A5 en altında Excel tarzı iki kasa tablosu: Devir + Extra konan nakit + Satıştan gelen nakit = Ara toplam; Ara toplam − Çıkışlar (nakit masraf + kurye + net bahşiş) = Kasa sonucu | Sayım | Kasa farkı. "Masraflar" etiketi yalnızca sağdaki masraf sütununun üstünde (sol tablo başlıksız).
 - "Masraflar" bölümü: solda Nakit (= fiziki kasa sayımı), YKB / Ziraat (Z bilgileri banka toplamları), Multinet/Ticket/Sodexho/Setcard gün sonu, platform "Cari" satırları (= kanal tablosundaki Online toplamları), Restoran Cari (boş). Sağda gruplu liste: Kurye (ad + hakediş), Masraf (nakit), Bahşiş (net nakit), Masraf (KK harici).
 
+### 13. A5 Adisyon (80mm, hücre çizgili — 2026-11-01)
+- `src/components/A5Adisyon.jsx` + Header'da "A5 Adisyon" butonu (pembe). A5 raporunun bilgilerinin aynısı (`src/utils/a5View.js` ortak veri hesabı; A5Report da artık onu kullanır), 80mm'ye hücre çizgili tablolar olarak: kanallar iki blok (Pide+Tandır sayılı / Toplam), gün sonu değerleri (sayım, YKB/Ziraat, yemek kartı, cari), Masraflar (kurye, nakit masraf, bahşiş, KK harici), Kasa akışı tabloları (devir+extra+satış nakdi = ara toplam; − çıkışlar = kasa sonucu; sayım, fark).
+- Yazdırma ve sol/sağ boşluk ayarı Özet Adisyon ile ortak (`sum-overlay`/`sum-sheet`, `FisBoslukAyari` bileşeni).
+
 ## Dikkat: canlıda veri kaybı
 - Bir deploy sonrası canlıdaki eski veriler kayboldu (2026-10-09). Kod/DB yolu değişmedi; en olası neden Coolify'da `/app/data` için Persistent Storage tanımlı olmaması. Coolify'da Storage → Mount Path `/app/data` olduğundan emin ol, yoksa her deploy veritabanını sıfırlar.
 

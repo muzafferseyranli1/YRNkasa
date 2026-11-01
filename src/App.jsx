@@ -16,6 +16,7 @@ import ThermalReceipt from './components/ThermalReceipt';
 import A4Report from './components/A4Report';
 import SummaryReceipt from './components/SummaryReceipt';
 import A5Report from './components/A5Report';
+import A5Adisyon from './components/A5Adisyon';
 import HistoryModal from './components/HistoryModal';
 import CourierReportsView from './components/reports/CourierReportsView';
 import TipReportsView from './components/reports/TipReportsView';
@@ -46,6 +47,7 @@ export default function App() {
   const [isA4Open, setIsA4Open] = useState(false);
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [isA5Open, setIsA5Open] = useState(false);
+  const [isA5AdisyonOpen, setIsA5AdisyonOpen] = useState(false);
 
   // Fetch report for selected date
   const loadReport = useCallback(async (dateToLoad) => {
@@ -185,6 +187,7 @@ export default function App() {
         onOpenA4={() => setIsA4Open(true)}
         onOpenSummary={() => setIsSummaryOpen(true)}
         onOpenA5={() => setIsA5Open(true)}
+        onOpenA5Adisyon={() => setIsA5AdisyonOpen(true)}
         onOpenHistory={() => setIsHistoryOpen(true)}
         isSaving={isSaving}
         hasUnsavedChanges={hasUnsavedChanges}
@@ -304,6 +307,7 @@ export default function App() {
       )}
 
       {/* A4 Gün Sonu Rapor Sayfası */}
+      <A5Adisyon open={isA5AdisyonOpen} onClose={() => setIsA5AdisyonOpen(false)} date={selectedDate} data={data} metrics={metrics} />
       <A5Report open={isA5Open} onClose={() => setIsA5Open(false)} date={selectedDate} data={data} metrics={metrics} />
 
       <SummaryReceipt open={isSummaryOpen} onClose={() => setIsSummaryOpen(false)} date={selectedDate} data={data} metrics={metrics} />
