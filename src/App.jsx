@@ -3,14 +3,14 @@ import { Toaster, toast } from 'react-hot-toast';
 import Header from './components/Header';
 import NavigationBar from './components/NavigationBar';
 import KasaDevirSection from './components/KasaDevirSection';
-import PosSalesSection from './components/PosSalesSection';
+import SuitableRaporSection from './components/SuitableRaporSection';
+import { applySuitableRapor } from './utils/suitableDerive';
 import ZReportsSection from './components/ZReportsSection';
 import ExpensesSection from './components/ExpensesSection';
 import CourierSection from './components/CourierSection';
 import TipSection from './components/TipSection';
 import FizikiKasaSection from './components/FizikiKasaSection';
 import SummaryCards from './components/SummaryCards';
-import KanalCiroSection from './components/KanalCiroSection';
 import BankaGunSonuSection from './components/BankaGunSonuSection';
 import ThermalReceipt from './components/ThermalReceipt';
 import A4Report from './components/A4Report';
@@ -223,25 +223,13 @@ export default function App() {
                 onChange={(newGiris) => updateData({ kasaGiris: newGiris })}
               />
 
-              {/* 3. Ödeme Tipleri + Satış Kanalları Dökümü (tek çerçeve) */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs overflow-x-auto">
-                <div className="min-w-[1100px] space-y-8">
-                <PosSalesSection
-                  markalar={data.kanalCiro?.markalar || []}
-                  posMarka={data.posMarka}
-                  dengePos={data.dengePos}
-                  suitablePos={data.suitablePos}
-                  kanalOnlineToplam={metrics?.kanalOnlineToplam || 0}
-                  onChange={(patch) => updateData(patch)}
-                />
-
-                <KanalCiroSection
-                  kanalCiro={data.kanalCiro}
-                  toplamSatis={metrics?.toplamSatis || 0}
-                  onChange={(newKanal) => updateData({ kanalCiro: newKanal })}
-                />
-              </div>
-              </div>
+              {/* 3. Suitable POS günlük satış raporu girişi: Ödeme Tipleri ve Satış Kanalları dökümleri buradan türetilir */}
+              <SuitableRaporSection
+                markalar={data.kanalCiro?.markalar || []}
+                suitableRapor={data.suitableRapor || {}}
+                date={selectedDate}
+                onChange={(yeni) => updateData((prev) => applySuitableRapor({ ...prev, suitableRapor: yeni }))}
+              />
 
               {/* 4. Z Bilgileri (POS Cihazları & Yemek Kartları) */}
               <ZReportsSection
