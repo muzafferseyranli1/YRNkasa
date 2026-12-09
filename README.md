@@ -31,23 +31,15 @@
 
 ---
 
-## 🚀 Coolify & VPS Kurulumu
+## 🚀 Yayın (Coolify, AWS)
 
-Bu proje Coolify üzerinde tamamen bağımsız bir proje olarak çalışacak şekilde tasarlanmıştır.
+Uygulama Coolify üzerinde çalışır (https://panel.derinsoft.com.tr, uygulama `YRNkasa`), canlı adres https://kasa.derinsoft.com.tr.
 
-### Coolify Adımları:
-1. Coolify kontrol panelinde **New Project** -> **Application** oluşturun.
-2. Kaynak olarak **Public/Private GitHub Repository** seçin:
-   - **Repository:** `https://github.com/muzafferseyranli1/YRNkasa`
-   - **Branch:** `main` (veya `master`)
-   - **Build Pack:** `Dockerfile`
-3. Port ayarı:
-   - **Port:** `3000`
-4. Persistent Storage (Kalıcı Depolama):
-   - Veritabanının konteyner yeniden başlasa bile silinmemesi için Volume ekleyin:
-   - **Mount Path:** `/app/data`
-5. **Ortam değişkeni (parola):** Coolify'da `AUTH_PASSWORD` değişkenini tanımlayın. Tanımlı değilse giriş ekranı/doğrulama KAPALI çalışır. (İsteğe bağlı: `AUTH_SECRET` ile token imza anahtarı.)
-6. **Deploy** butonuna basarak yayına alın!
+- **Dağıtım otomatiktir:** `main` dalına push edilince GitHub webhook'u Coolify'ı tetikler. Elle dağıtım için panelde **Deploy**.
+- **Build Pack:** `Dockerfile`, port `3000`.
+- **Kalıcı depolama:** volume `yrnkasa-data` → `/app/data` (SQLite veritabanı ve yüklenen fişler). Bu bağlantı kaldırılırsa her deploy veriyi sıfırlar. Veri her gece otomatik yedeklenir.
+- **Ortam değişkenleri:** `AUTH_PASSWORD` (giriş parolası; tanımlı değilse doğrulama KAPALI çalışır), isteğe bağlı `AUTH_SECRET` (token imza anahtarı). Sırlar yalnızca Coolify'da tutulur.
+- Sunucu erişimi (SSH, portlar) için proje sahibine başvurun; eski VPS IP'si artık kullanılmıyor.
 
 ---
 

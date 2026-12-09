@@ -1,6 +1,6 @@
 # Geliştirme Notları (devam edilecek makine için)
 
-Son oturum: 2026-10-10. Bu dosya, başka makinede kaldığın yerden devam etmek için yapılanları ve dikkat edilecekleri özetler.
+Son oturum: 2026-12-09. Bu dosya, başka makinede kaldığın yerden devam etmek için yapılanları ve dikkat edilecekleri özetler.
 
 ## Kurulum / çalıştırma
 ```bash
@@ -10,6 +10,16 @@ npm run dev:all   # arayüz :5173, API :3000   (ya da: npm run build && npm star
 ```
 - `data/` (SQLite) ve `.env` repoda yok; yeni makinede boş veritabanı oluşur. Gerçek kayıtlar gerekiyorsa `data/kasa.sqlite` ayrıca taşınmalı.
 - `AUTH_PASSWORD` tanımlı değilse giriş kapalı çalışır.
+
+## Sunucu / Erişim / Dağıtım (2026-12-09'dan itibaren)
+Tüm derinsoft projeleri eski VPS'ten AWS'ye taşındı (ayrıntı: proje sahibindeki `VPS_TASIMA_BILGILENDIRME.md`). Eski sunucu (`188.132.198.144`) emekliye ayrıldı: oraya bağlanma, dağıtım yapma.
+- **Canlı adres:** https://kasa.derinsoft.com.tr (Coolify uygulaması `YRNkasa`, uuid `lrjnolest8bxv6ohgspkjgxt`). Uzun süren 502 sorunu taşımada çözüldü (proxy etiketi 3002→3000).
+- **Sunucu:** AWS eu-west-1, IP `18.202.42.112`. SSH: `ssh -i <anahtar>.pem ubuntu@18.202.42.112` (anahtar dosyası proje sahibinden; repoya/dokümana/sohbete koyma). `root` ile giriş yok, `sudo` kullan.
+- **Açık portlar:** yalnızca 22, 80, 443. Uygulama portları dışarıdan kapalı; gerekirse SSH tüneli (`-L 3000:localhost:3000`).
+- **Dağıtım:** `main` dalına push → GitHub webhook → Coolify **otomatik** dağıtır (elle Deploy artık gerekmez; panelden hâlâ yapılabilir). Coolify paneli: https://panel.derinsoft.com.tr.
+- **Veri:** SQLite, Coolify volume `yrnkasa-data` → `/app/data`. **Gece 03:30 (UTC) otomatik yedek** (Google Drive, şifreli; günlük 7 gün, haftalık 4 hafta, aylık 3 ay). Deploy öncesi elle yedek almak gerekmez.
+- **Gece temizliği 04:00 (UTC):** derleme önbelleği ve eski imajlar silinir, büyük konteyner logları sıfırlanır; loglara arşiv olarak güvenme.
+- Bu projede dış veritabanı / iç adres (`10.0.1.1`) / WAHA kullanılmıyor; sırlar (`AUTH_PASSWORD`, `AUTH_SECRET`) yalnızca Coolify ortam değişkenlerinde.
 
 ## Bu oturumda yapılanlar
 
@@ -93,8 +103,8 @@ npm run dev:all   # arayüz :5173, API :3000   (ya da: npm run build && npm star
 - Ayrıştırıcı `src/utils/suitableParser.js` (saf JS), PDF metni `src/utils/pdfText.js` (pdfjs-dist **4.10.38 sabit**: 6.x Node 22+ ister, Dockerfile Node 20; yalnızca PDF seçilince dinamik yüklenir). Ayrıştırıcı kâğıt raporun fotoğrafındaki metin biçimine göre yazıldı, gerçek PDF'in metin düzeni denenmedi: farklıysa örnek bir PDF ile uyarlanmalı.
 - Rapordaki iptal/ikram/indirim/kampanya indirimi kaydedilmiyor.
 
-## Dikkat: canlıda veri kaybı
-- Bir deploy sonrası canlıdaki eski veriler kayboldu (2026-10-09). Kod/DB yolu değişmedi; en olası neden Coolify'da `/app/data` için Persistent Storage tanımlı olmaması. Coolify'da Storage → Mount Path `/app/data` olduğundan emin ol, yoksa her deploy veritabanını sıfırlar.
+## Veri kalıcılığı (geçmiş sorun, çözüldü)
+- 2026-10-09'da bir deploy sonrası canlı veriler kaybolmuştu; nedeni `/app/data` için Persistent Storage tanımlı olmamasıydı. Sonrasında Coolify'da `yrnkasa-data` volume'ü `/app/data`'ya bağlandı; AWS'ye taşımada bu volume taşındı ve gece yedeğine dahil edildi. Volume ayarını silme.
 
 ## Açık / sonraki olası işler
 - A4 raporu gerçek yazıcıda/PDF'te doğrula; çok uzun masraf listesinde (≈21+) taşma olursa çözüm gerekir.
