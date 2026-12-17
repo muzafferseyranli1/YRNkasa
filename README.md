@@ -31,7 +31,7 @@
 
 ---
 
-## 🚀 Yayın (Coolify, AWS)
+## 🚀 Yayın (Coolify)
 
 Uygulama Coolify üzerinde çalışır (https://panel.derinsoft.com.tr, uygulama `YRNkasa`), canlı adres https://kasa.derinsoft.com.tr.
 
@@ -39,7 +39,7 @@ Uygulama Coolify üzerinde çalışır (https://panel.derinsoft.com.tr, uygulama
 - **Build Pack:** `Dockerfile`, port `3000`.
 - **Kalıcı depolama:** volume `yrnkasa-data` → `/app/data` (SQLite veritabanı ve yüklenen fişler). Bu bağlantı kaldırılırsa her deploy veriyi sıfırlar. Veri her gece otomatik yedeklenir.
 - **Ortam değişkenleri:** `AUTH_PASSWORD` (giriş parolası; tanımlı değilse doğrulama KAPALI çalışır), isteğe bağlı `AUTH_SECRET` (token imza anahtarı). Sırlar yalnızca Coolify'da tutulur.
-- Sunucu erişimi (SSH, portlar) için proje sahibine başvurun; eski VPS IP'si artık kullanılmıyor.
+- Sunucu erişimi (SSH, portlar) için proje sahibine başvurun; eski sunucu IP'leri kullanılmıyor, yalnızca alan adını kullanın.
 
 ---
 

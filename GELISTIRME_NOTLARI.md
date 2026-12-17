@@ -1,6 +1,6 @@
 # Geliştirme Notları (devam edilecek makine için)
 
-Son oturum: 2026-12-09. Bu dosya, başka makinede kaldığın yerden devam etmek için yapılanları ve dikkat edilecekleri özetler.
+Son oturum: 2026-12-17. Bu dosya, başka makinede kaldığın yerden devam etmek için yapılanları ve dikkat edilecekleri özetler.
 
 ## Kurulum / çalıştırma
 ```bash
@@ -11,15 +11,15 @@ npm run dev:all   # arayüz :5173, API :3000   (ya da: npm run build && npm star
 - `data/` (SQLite) ve `.env` repoda yok; yeni makinede boş veritabanı oluşur. Gerçek kayıtlar gerekiyorsa `data/kasa.sqlite` ayrıca taşınmalı.
 - `AUTH_PASSWORD` tanımlı değilse giriş kapalı çalışır.
 
-## Sunucu / Erişim / Dağıtım (2026-12-09'dan itibaren)
-Tüm derinsoft projeleri eski VPS'ten AWS'ye taşındı (ayrıntı: proje sahibindeki `VPS_TASIMA_BILGILENDIRME.md`). Eski sunucu (`188.132.198.144`) emekliye ayrıldı: oraya bağlanma, dağıtım yapma.
-- **Canlı adres:** https://kasa.derinsoft.com.tr (Coolify uygulaması `YRNkasa`, uuid `lrjnolest8bxv6ohgspkjgxt`). Uzun süren 502 sorunu taşımada çözüldü (proxy etiketi 3002→3000).
-- **Sunucu:** AWS eu-west-1, IP `18.202.42.112`. SSH: `ssh -i <anahtar>.pem ubuntu@18.202.42.112` (anahtar dosyası proje sahibinden; repoya/dokümana/sohbete koyma). `root` ile giriş yok, `sudo` kullan.
+## Sunucu / Erişim / Dağıtım (son güncelleme 2026-12-17)
+Sunucu iki kez taşındı: eski VPS (`188.132.198.144`) → AWS (`18.202.42.112`, 9 Aralık) → **Testify (`91.241.49.229`, 17 Aralık 2026; Ubuntu 24.04, 8 CPU/16 GB)**. Eski iki sunucu da durduruldu: oralara bağlanma, dağıtım yapma. Ayrıntılar proje sahibindeki `SUNUCU_DEGISIKLIGI_AGENT_NOTU.md` dosyasında.
+- **Canlı adres:** https://kasa.derinsoft.com.tr (Coolify uygulaması `YRNkasa`, uuid `lrjnolest8bxv6ohgspkjgxt`). Alan adı yeni IP'ye çevrildi; bu proje alan adı kullandığı için kodda değişiklik gerekmedi. Uzun süren 502 sorunu AWS taşımasında çözülmüştü (proxy etiketi 3002→3000) ve yeni sunucuda da çalışıyor.
+- **SSH:** `ssh -i ~/.ssh/testify.pem ubuntu@91.241.49.229` (anahtar proje sahibinden; eski `TestAutomation.pem` geçersiz; anahtarı repoya/dokümana/sohbete koyma). `root` ile giriş yok, `sudo` kullan.
 - **Açık portlar:** yalnızca 22, 80, 443. Uygulama portları dışarıdan kapalı; gerekirse SSH tüneli (`-L 3000:localhost:3000`).
-- **Dağıtım:** `main` dalına push → GitHub webhook → Coolify **otomatik** dağıtır (elle Deploy artık gerekmez; panelden hâlâ yapılabilir). Coolify paneli: https://panel.derinsoft.com.tr.
-- **Veri:** SQLite, Coolify volume `yrnkasa-data` → `/app/data`. **Gece 03:30 (UTC) otomatik yedek** (Google Drive, şifreli; günlük 7 gün, haftalık 4 hafta, aylık 3 ay). Deploy öncesi elle yedek almak gerekmez.
-- **Gece temizliği 04:00 (UTC):** derleme önbelleği ve eski imajlar silinir, büyük konteyner logları sıfırlanır; loglara arşiv olarak güvenme.
-- Bu projede dış veritabanı / iç adres (`10.0.1.1`) / WAHA kullanılmıyor; sırlar (`AUTH_PASSWORD`, `AUTH_SECRET`) yalnızca Coolify ortam değişkenlerinde.
+- **Dağıtım:** `main` dalına push → GitHub webhook → Coolify **otomatik** dağıtır (panelden elle Deploy de olur). Coolify paneli: https://panel.derinsoft.com.tr.
+- **Veri:** SQLite, Coolify volume `yrnkasa-data` → `/app/data`. Gece otomatik yedek (AWS'de 03:30 UTC, Google Drive, şifreli); yeni sunucuda da aynı düzenin kurulduğunu varsayma, proje sahibine sor. Deploy öncesi elle yedek gerekmiyordu.
+- **Docker geçidi** yeni sunucuda `10.0.1.1` (coolify ağı 10.0.1.0/24). Bu projede dış veritabanı / iç adres / WAHA kullanılmıyor; sırlar (`AUTH_PASSWORD`, `AUTH_SECRET`) yalnızca Coolify ortam değişkenlerinde.
+- Kurallar: parola/PIN/token yazma; Coolify/Docker/yedek betiklerine ve üretim veritabanına izinsiz dokunma.
 
 ## Bu oturumda yapılanlar
 
@@ -104,7 +104,7 @@ Tüm derinsoft projeleri eski VPS'ten AWS'ye taşındı (ayrıntı: proje sahibi
 - Rapordaki iptal/ikram/indirim/kampanya indirimi kaydedilmiyor.
 
 ## Veri kalıcılığı (geçmiş sorun, çözüldü)
-- 2026-10-09'da bir deploy sonrası canlı veriler kaybolmuştu; nedeni `/app/data` için Persistent Storage tanımlı olmamasıydı. Sonrasında Coolify'da `yrnkasa-data` volume'ü `/app/data`'ya bağlandı; AWS'ye taşımada bu volume taşındı ve gece yedeğine dahil edildi. Volume ayarını silme.
+- 2026-10-09'da bir deploy sonrası canlı veriler kaybolmuştu; nedeni `/app/data` için Persistent Storage tanımlı olmamasıydı. Sonrasında Coolify'da `yrnkasa-data` volume'ü `/app/data`'ya bağlandı; sonraki sunucu taşımalarında (AWS, Testify) bu volume taşındı; veriler yerinde (17 Aralık'ta canlıda doğrulandı). Volume ayarını silme.
 
 ## Açık / sonraki olası işler
 - A4 raporu gerçek yazıcıda/PDF'te doğrula; çok uzun masraf listesinde (≈21+) taşma olursa çözüm gerekir.
