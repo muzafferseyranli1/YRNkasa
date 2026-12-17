@@ -104,7 +104,7 @@ Sunucu iki kez taşındı: eski VPS (`188.132.198.144`) → AWS (`18.202.42.112`
 - Rapordaki iptal/ikram/indirim/kampanya indirimi kaydedilmiyor.
 
 ## Veri kalıcılığı (geçmiş sorun, çözüldü)
-- 2026-10-09'da bir deploy sonrası canlı veriler kaybolmuştu; nedeni `/app/data` için Persistent Storage tanımlı olmamasıydı. Sonrasında Coolify'da `yrnkasa-data` volume'ü `/app/data`'ya bağlandı; sonraki sunucu taşımalarında (AWS, Testify) bu volume taşındı; veriler yerinde (17 Aralık'ta canlıda doğrulandı). Volume ayarını silme.
+- 2026-10-09'da bir deploy sonrası canlı veriler kaybolmuştu; nedeni `/app/data` için Persistent Storage tanımlı olmamasıydı. Sonrasında Coolify'da `yrnkasa-data` volume'ü `/app/data`'ya bağlandı; sonraki sunucu taşımalarında (AWS, Testify) bu volume taşındı (17 Aralık'ta site açılıyor ve son sürümü sunuyor; kayıtların yerinde olduğunu giriş yapıp eski bir güne bakarak doğrula). Volume ayarını silme.
 
 ## Açık / sonraki olası işler
 - A4 raporu gerçek yazıcıda/PDF'te doğrula; çok uzun masraf listesinde (≈21+) taşma olursa çözüm gerekir.
